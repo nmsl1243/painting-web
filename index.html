@@ -1,0 +1,444 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>油画艺术工作室 · 原创油画作品</title>
+<style>
+/* ===== Reset & Base ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:"Georgia","Noto Serif SC","SimSun",serif;color:#3a3226;background:#faf7f2;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+:root{
+  --cream:#faf7f2;
+  --warm-white:#fdfaf5;
+  --ink:#2c2416;
+  --ink-light:#5c5240;
+  --gold:#b8963e;
+  --gold-light:#d4b96a;
+  --rust:#8b5e3c;
+  --border:#e0d8cb;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.12);
+  --radius:6px;
+  --transition:.3s cubic-bezier(.4,0,.2,1);
+}
+
+/* Nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(250,247,242,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;display:flex;align-items:center;justify-content:space-between;
+  height:64px;transition:var(--transition);
+}
+.nav.scrolled{box-shadow:var(--shadow)}
+.nav-logo{font-size:1.3rem;font-weight:700;letter-spacing:.05em;color:var(--ink)}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.92rem;letter-spacing:.04em;position:relative;padding:.3rem 0;transition:var(--transition)}
+.nav-links a::after{
+  content:"";position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--gold);transition:var(--transition);
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--ink);transition:var(--transition)}
+
+/* Hero */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#f5efe0 0%,#ede4d3 30%,#faf7f2 60%,#f0e8d8 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(184,150,62,.08) 0%,transparent 60%),
+             radial-gradient(ellipse at 70% 30%,rgba(139,94,60,.06) 0%,transparent 50%);
+}
+.hero-content{position:relative;z-index:1;padding:2rem}
+.hero-tag{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:400;color:var(--ink);letter-spacing:.06em;line-height:1.2;margin-bottom:.8rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1.1rem;color:var(--ink-light);max-width:480px;margin:0 auto 2.5rem;line-height:1.8}
+.hero-cta{
+  display:inline-block;padding:.85rem 2.6rem;border:1.5px solid var(--ink);
+  font-size:.9rem;letter-spacing:.08em;transition:var(--transition);cursor:pointer;
+  background:transparent;color:var(--ink);
+}
+.hero-cta:hover{background:var(--ink);color:var(--cream)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  animation:bounce 2s infinite;color:var(--ink-light);font-size:.8rem;letter-spacing:.08em;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* Sections */
+section{padding:6rem 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-size:2rem;font-weight:400;letter-spacing:.06em;color:var(--ink);margin-bottom:.8rem}
+.section-header .line{width:40px;height:2px;background:var(--gold);margin:0 auto}
+.section-header p{color:var(--ink-light);font-size:.95rem;margin-top:1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.container{max-width:1100px;margin:0 auto}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img{
+  aspect-ratio:3/4;background:linear-gradient(135deg,#e8dcc8,#ddd0b8);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:var(--radius);position:relative;overflow:hidden;
+}
+.about-img::after{
+  content:"艺术家肖像";display:flex;align-items:center;justify-content:center;
+  position:absolute;inset:0;color:var(--rust);font-size:1rem;letter-spacing:.1em;
+}
+.about-text h3{font-size:1.4rem;font-weight:400;margin-bottom:1.2rem;letter-spacing:.04em}
+.about-text p{margin-bottom:1rem;color:var(--ink-light);font-size:.95rem}
+.about-stats{display:flex;gap:2.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.about-stat{text-align:center}
+.about-stat .num{font-size:2rem;color:var(--gold);font-weight:700}
+.about-stat .label{font-size:.82rem;color:var(--ink-light);margin-top:.2rem}
+
+/* Gallery */
+.gallery-filters{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.gallery-filters button{
+  padding:.55rem 1.4rem;border:1px solid var(--border);background:transparent;
+  font-family:inherit;font-size:.88rem;cursor:pointer;letter-spacing:.04em;
+  color:var(--ink-light);transition:var(--transition);border-radius:2rem;
+}
+.gallery-filters button:hover,.gallery-filters button.active{
+  background:var(--ink);color:var(--cream);border-color:var(--ink);
+}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.gallery-item{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  cursor:pointer;aspect-ratio:4/5;background:#e8dcc8;
+  transition:var(--transition);
+}
+.gallery-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.gallery-item .placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.gallery-item .placeholder-inner{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  position:relative;
+}
+.gallery-item .placeholder-inner::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),rgba(255,255,255,.15) 0%,transparent 50%);
+}
+.gallery-overlay{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 50%);
+  opacity:0;transition:var(--transition);display:flex;flex-direction:column;
+  justify-content:flex-end;padding:1.5rem;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay h4{color:#fff;font-size:1.1rem;font-weight:400;letter-spacing:.04em}
+.gallery-overlay .meta{color:rgba(255,255,255,.75);font-size:.82rem;margin-top:.3rem}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox-content{
+  max-width:85vw;max-height:85vh;position:relative;
+  background:var(--warm-white);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.lightbox-img{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  min-height:300px;padding:1rem;
+}
+.lightbox-img .placeholder-inner{width:100%;height:100%;min-height:350px;min-width:400px}
+.lightbox-info{padding:1.5rem 2rem;text-align:center;border-top:1px solid var(--border)}
+.lightbox-info h3{font-weight:400;font-size:1.3rem;margin-bottom:.3rem}
+.lightbox-info .detail{color:var(--ink-light);font-size:.9rem}
+.lightbox-close{
+  position:absolute;top:1rem;right:1.2rem;z-index:10;
+  background:rgba(0,0,0,.5);color:#fff;border:none;
+  width:36px;height:36px;border-radius:50%;cursor:pointer;
+  font-size:1.2rem;line-height:36px;text-align:center;transition:var(--transition);
+}
+.lightbox-close:hover{background:rgba(0,0,0,.8)}
+.lightbox-prev,.lightbox-next{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+  background:rgba(255,255,255,.15);color:#fff;border:none;
+  width:44px;height:44px;border-radius:50%;cursor:pointer;
+  font-size:1.3rem;transition:var(--transition);
+}
+.lightbox-prev{left:-60px}.lightbox-next{right:-60px}
+.lightbox-prev:hover,.lightbox-next:hover{background:rgba(255,255,255,.3)}
+
+/* Contact */
+#contact{background:var(--warm-white);border-top:1px solid var(--border)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+.contact-form input,.contact-form textarea,.contact-form select{
+  width:100%;padding:.85rem 1rem;border:1px solid var(--border);border-radius:var(--radius);
+  font-family:inherit;font-size:.92rem;color:var(--ink);background:#fff;
+  transition:var(--transition);
+}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{
+  outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,62,.1);
+}
+.contact-form textarea{resize:vertical;min-height:120px}
+.contact-form button{
+  padding:.85rem 2rem;background:var(--ink);color:var(--cream);border:none;
+  font-family:inherit;font-size:.92rem;letter-spacing:.06em;cursor:pointer;
+  border-radius:var(--radius);transition:var(--transition);align-self:flex-start;
+}
+.contact-form button:hover{background:var(--gold)}
+.contact-info{padding:1rem 0}
+.contact-info h3{font-size:1.3rem;font-weight:400;margin-bottom:1.2rem}
+.contact-info p{margin-bottom:.8rem;color:var(--ink-light);font-size:.92rem}
+.contact-info .label-inline{font-weight:700;color:var(--ink)}
+.contact-social{display:flex;gap:1rem;margin-top:1.5rem}
+.contact-social a{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border:1px solid var(--border);border-radius:50%;
+  transition:var(--transition);font-size:.9rem;
+}
+.contact-social a:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+/* Footer */
+footer{
+  text-align:center;padding:2.5rem 2rem;font-size:.82rem;
+  color:var(--ink-light);border-top:1px solid var(--border);background:var(--cream);
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;
+    background:var(--cream);flex-direction:column;padding:1.5rem 2rem;gap:1.2rem;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{display:flex}
+  .nav-toggle{display:flex}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .contact-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .lightbox-prev{left:1rem}.lightbox-next{right:1rem}
+  .about-stats{flex-wrap:wrap;gap:1.5rem}
+}
+
+/* Animation */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-logo">芸<span>·</span>间</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">首页</a></li>
+    <li><a href="#about">关于我</a></li>
+    <li><a href="#gallery">作品画廊</a></li>
+    <li><a href="#contact">联系购买</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-tag">原创油画 · 艺术收藏</p>
+    <h1>用画笔记录<br><em>光影与情感</em></h1>
+    <p class="hero-sub">每一幅作品都是独一无二的心灵对话，愿我的画作能为您的空间带来温度与故事。</p>
+    <a href="#gallery" class="hero-cta">欣赏作品</a>
+  </div>
+  <div class="hero-scroll">&#8595; 向下探索</div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>关于艺术家</h2>
+      <div class="line"></div>
+      <p>用色彩表达世界，用笔触传递情感</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-img fade-in"></div>
+      <div class="about-text fade-in">
+        <h3>你好，我是【艺术家姓名】</h3>
+        <p>我是一名专注于油画创作的艺术家，从事绘画已有十余年。我的作品以风景、静物和人物为主题，擅长运用印象派与写实主义相结合的技法，在画布上捕捉光影的瞬息万变。</p>
+        <p>我的创作灵感源于对自然与生活的热爱——从山川湖海的壮阔到日常角落的静谧，每一幅画都是我与世界的一次对话。我希望通过这些作品，让观者感受到色彩的力量和艺术的温度。</p>
+        <p>目前我的作品主要通过线上渠道和艺术展览进行展示与销售，已有多幅作品被国内外藏家收藏。</p>
+        <div class="about-stats">
+          <div class="about-stat"><div class="num">50+</div><div class="label">完成作品</div></div>
+          <div class="about-stat"><div class="num">12</div><div class="label">参展经历</div></div>
+          <div class="about-stat"><div class="num">8</div><div class="label">收藏国家</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>作品画廊</h2>
+      <div class="line"></div>
+      <p>点击作品查看详情与购买信息</p>
+    </div>
+    <div class="gallery-filters fade-in">
+      <button class="active" data-filter="all">全部作品</button>
+      <button data-filter="landscape">风景</button>
+      <button data-filter="still-life">静物</button>
+      <button data-filter="portrait">人物</button>
+      <button data-filter="abstract">意象</button>
+    </div>
+    <div class="gallery-grid fade-in" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>联系购买</h2>
+      <div class="line"></div>
+      <p>对作品感兴趣？欢迎随时与我联系</p>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form fade-in" id="contactForm">
+        <input type="text" placeholder="您的姓名" required>
+        <input type="email" placeholder="电子邮箱" required>
+        <select>
+          <option value="">咨询类型</option>
+          <option>购买原作</option>
+          <option>定制委托</option>
+          <option>展览合作</option>
+          <option>其他咨询</option>
+        </select>
+        <textarea placeholder="请描述您感兴趣的作品或想了解的信息…" required></textarea>
+        <button type="submit">发送消息</button>
+      </form>
+      <div class="contact-info fade-in">
+        <h3>联系方式</h3>
+        <p><span class="label-inline">邮箱：</span>artist@example.com</p>
+        <p><span class="label-inline">微信：</span>artist_wechat</p>
+        <p><span class="label-inline">工作室地址：</span>上海市某区某路某号（预约参观）</p>
+        <p style="margin-top:1.2rem;font-size:.85rem;">作品均配有收藏证书，支持全国顺丰保价配送。欢迎预约线下看画。</p>
+        <div class="contact-social">
+          <a href="#" title="微信">微</a>
+          <a href="#" title="小红书">红</a>
+          <a href="#" title="Instagram">Ins</a>
+          <a href="#" title="微博">博</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 芸间油画艺术工作室 · 所有作品受版权保护 · 未经授权禁止转载</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&#10005;</button>
+  <button class="lightbox-prev" id="lightboxPrev">&#8249;</button>
+  <button class="lightbox-next" id="lightboxNext">&#8250;</button>
+  <div class="lightbox-content" id="lightboxContent"></div>
+</div>
+
+<script>
+var paintings=[
+  {title:"晨曦·湖畔",cat:"landscape",size:"60×80cm",year:"2025",price:"¥8,800",c1:"#c9a96e",c2:"#8db5a8",cx:"30%",cy:"65%"},
+  {title:"静物·秋实",cat:"still-life",size:"50×60cm",year:"2025",price:"¥6,200",c1:"#b85c3a",c2:"#d4a854",cx:"55%",cy:"40%"},
+  {title:"她的侧影",cat:"portrait",size:"40×50cm",year:"2024",price:"¥7,500",c1:"#6b5b4f",c2:"#c4a882",cx:"45%",cy:"35%"},
+  {title:"远山如黛",cat:"landscape",size:"70×90cm",year:"2025",price:"¥9,600",c1:"#5c7a6e",c2:"#8fa4b0",cx:"50%",cy:"30%"},
+  {title:"花语·白玫瑰",cat:"still-life",size:"40×50cm",year:"2024",price:"¥5,800",c1:"#e8dcc8",c2:"#c4b896",cx:"50%",cy:"45%"},
+  {title:"城市黄昏",cat:"landscape",size:"60×80cm",year:"2025",price:"¥8,200",c1:"#d4894a",c2:"#6b4e5a",cx:"40%",cy:"55%"},
+  {title:"梦境·流淌",cat:"abstract",size:"80×100cm",year:"2026",price:"¥12,000",c1:"#4a6fa5",c2:"#8b5e3c",cx:"60%",cy:"40%"},
+  {title:"老者",cat:"portrait",size:"50×60cm",year:"2024",price:"¥7,800",c1:"#5c4a3a",c2:"#8c7b6a",cx:"45%",cy:"35%"},
+  {title:"荷塘月色",cat:"landscape",size:"60×70cm",year:"2025",price:"¥7,200",c1:"#2a4a3f",c2:"#4a6a7a",cx:"50%",cy:"60%"},
+  {title:"瓶中花",cat:"still-life",size:"35×45cm",year:"2024",price:"¥4,500",c1:"#d4a0a0",c2:"#8b9a7a",cx:"55%",cy:"40%"},
+  {title:"流光",cat:"abstract",size:"70×90cm",year:"2026",price:"¥10,500",c1:"#c49a4a",c2:"#5a3a4a",cx:"40%",cy:"50%"},
+  {title:"春日田野",cat:"landscape",size:"50×70cm",year:"2025",price:"¥6,800",c1:"#7a9a4a",c2:"#8a9ac4",cx:"30%",cy:"50%"}
+];
+
+var grid=document.getElementById("galleryGrid");
+function renderGallery(filter){
+  filter=filter||"all";
+  grid.innerHTML="";
+  paintings.forEach(function(p,i){
+    if(filter!=="all"&&p.cat!==filter)return;
+    var item=document.createElement("div");
+    item.className="gallery-item fade-in";
+    item.setAttribute("data-index",i);
+    item.innerHTML='<div class="placeholder"><div class="placeholder-inner" style="--c1:'+p.c1+';--c2:'+p.c2+';--cx:'+p.cx+';--cy:'+p.cy+'"></div></div><div class="gallery-overlay"><h4>'+p.title+'</h4><div class="meta">'+p.size+' · '+p.year+' · '+p.price+'</div></div>';
+    item.addEventListener("click",function(){openLightbox(i);});
+    grid.appendChild(item);
+  });
+  setTimeout(function(){
+    document.querySelectorAll(".gallery-item").forEach(function(el){el.classList.add("visible");});
+  },100);
+}
+renderGallery();
+
+document.querySelectorAll(".gallery-filters button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".gallery-filters button").forEach(function(b){b.classList.remove("active");});
+    this.classList.add("active");
+    renderGallery(this.dataset.filter);
+  });
+});
+
+var currentIndex=0;
+var lightbox=document.getElementById("lightbox");
+var lightboxContent=document.getElementById("lightboxContent");
+var catNames={landscape:"风景","still-life":"静物",portrait:"人物",abstract:"意象"};
+
+function openLightbox(index){
+  currentIndex=index;
+  var p=paintings[index];
+  lightboxContent.innerHTML='<div class="lightbox-img"><div class="placeholder-inner" style="--c1:'+p.c1+';--c2:'+p.c2+';--cx:'+p.cx+';--cy:'+p.cy+';min-height:400px;min-width:500px"></div></div><div class="lightbox-info"><h3>'+p.title+'</h3><div class="detail">'+p.size+' · '+p.year+' · '+p.price+'</div><div class="detail" style="margin-top:.3rem">分类：'+catNames[p.cat]+'</div></div>';
+  lightbox.classList.add("open");
+  document.body.style.overflow="hidden";
+}
+
+function closeLightbox(){lightbox.classList.remove("open");document.body.style.overflow="";}
+
+document.getElementById("lightboxClose").addEventListener("click",closeLightbox);
+lightbox.addEventListener("click",function(e){if(e.target===lightbox)closeLightbox();});
+
+document.getElementById("lightboxPrev").addEventListener("click",function(e){e.stopPropagation();var items=Array.from(document.querySelectorAll(".gallery-item"));var visible=items.map(function(el){return parseInt(el.getAttribute("data-index"));});var idx=visible.indexOf(currentIndex);if(idx>0)openLightbox(visible[idx-1]);});
+document.getElementById("lightboxNext").addEventListener("click",function(e){e.stopPropagation();var items=Array.from(document.querySelectorAll(".gallery-item"));var visible=items.map(function(el){return parseInt(el.getAttribute("data-index"));});var idx=visible.indexOf(currentIndex);if(idx<visible.length-1)openLightbox(visible[idx+1]);});
+
+document.addEventListener("keydown",function(e){
+  if(!lightbox.classList.contains("open"))return;
+  if(e.key==="Escape")closeLightbox();
+  if(e.key==="ArrowLeft")document.getElementById("lightboxPrev").click();
+  if(e.key==="ArrowRight")document.getElementById("lightboxNext").click();
+});
+
+document.getElementById("navToggle").addEventListener("click",function(){document.getElementById("navLinks").classList.toggle("open");});
+document.querySelectorAll(".nav-links a").forEach(function(link){link.addEventListener("click",function(){document.getElementById("navLinks").classList.remove("open");});});
+
+window.addEventListener("scroll",function(){document.getElementById("nav").classList.toggle("scrolled",window.scrollY>10);});
+
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){if(entry.isIntersecting)entry.target.classList.add("visible");});
+},{threshold:.15});
+document.querySelectorAll(".fade-in").forEach(function(el){observer.observe(el);});
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var btn=this.querySelector("button");
+  var orig=btn.textContent;
+  btn.textContent="消息已发送 ✓";
+  btn.style.background="var(--gold)";
+  setTimeout(function(){btn.textContent=orig;btn.style.background="var(--ink)";},2500);
+  this.reset();
+});
+</script>
+
+</body>
+</html>
